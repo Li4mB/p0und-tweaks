@@ -1,0 +1,27 @@
+[package]
+name = "p0und-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "p0und"
+path = "src/main.rs"
+
+[features]
+# Honour P0UND_DATA_DIR in a release build too (debug builds always do).
+dev-data-dir = ["p0und-win/dev-data-dir"]
+
+[dependencies]
+p0und-core = { version = "1.0.2", path = "../core" }
+p0und-win = { version = "1.0.2", path = "../win" }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+
+[dev-dependencies]
+p0und-core = { path = "../core", features = ["testing"] }
+
+[build-dependencies]
+# The icon, manifest and version details embedded in the program.
+p0und-icon = { version = "1.0.2", path = "../icon" }
+winresource = "0.1.34"

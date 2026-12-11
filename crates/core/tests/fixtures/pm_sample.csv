@@ -1,0 +1,13 @@
+Application,ProcessID,SwapChainAddress,Runtime,SyncInterval,PresentFlags,AllowsTearing,PresentMode,CPUStartQPC,MsBetweenSimulationStart,MsBetweenPresents,MsBetweenDisplayChange,MsInPresentAPI,MsRenderPresentLatency,MsUntilDisplayed,MsPCLatency,MsClickToPhotonLatency,MsAllInputPhotonLatency,MsUntilRenderComplete,MsGPUActive
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000050000,5.012,5.012,5.012,0.215,1.200,8.500,NA,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000100000,4.987,4.987,4.987,0.215,1.200,8.500,21.350,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000150000,5.140,5.140,5.140,0.215,1.200,8.500,NA,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000200000,4.903,4.903,4.903,0.215,1.200,8.500,21.350,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000250000,5.021,5.021,5.021,0.215,1.200,8.500,NA,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000300000,NA,NA,NA,0.215,1.200,8.500,21.350,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000350000,8.250,8.250,8.250,0.215,1.200,8.500,NA,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000400000,4.998,4.998,4.998,0.215,1.200,8.500,21.350,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000450000,5.003,5.003,5.003,0.215,1.200,8.500,NA,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000500000,12.470,12.470,12.470,0.215,1.200,8.500,21.350,NA,NA,3.900,4.200
+FortniteClient-Win64-Shipping.exe,12345,0x000001F2A3B4C5D6,DXGI,0,0,0,Hardware: Independent Flip,1000550000,5.010,5.010,5.010,0.215,1.200,8.500,NA,NA,NA,3.900,4.200

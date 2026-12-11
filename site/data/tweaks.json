@@ -1,0 +1,938 @@
+{
+  "adapter": "{00000000-0000-0000-0000-000000000000}",
+  "lines": [
+    {
+      "expert": false,
+      "hint": null,
+      "key": "recording",
+      "name": "Stop background game recording",
+      "tweaks": [
+        {
+          "description": "Stops Windows from recording game video in the background (Game DVR), which can cost GPU encode time and disk writes while you play.",
+          "id": "gamedvr_off",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hkcu",
+                "name": "GameDVR_Enabled",
+                "path": "System\\GameConfigStore",
+                "t": "Registry"
+              },
+              "value": "dword:0"
+            },
+            {
+              "key": {
+                "hive": "Hkcu",
+                "name": "AppCaptureEnabled",
+                "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+                "t": "Registry"
+              },
+              "value": "dword:0"
+            }
+          ],
+          "title": "Turn off Xbox Game DVR background recording",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": false,
+      "hint": null,
+      "key": "game-mode",
+      "name": "Use Windows Game Mode",
+      "tweaks": [
+        {
+          "description": "Turns Windows Game Mode on, which asks Windows to favour the game for CPU and GPU time while it runs.",
+          "id": "game_mode_on",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "None",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hkcu",
+                "name": "AutoGameModeEnabled",
+                "path": "Software\\Microsoft\\GameBar",
+                "t": "Registry"
+              },
+              "value": "dword:1"
+            }
+          ],
+          "title": "Make sure Windows Game Mode is on",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": false,
+      "hint": null,
+      "key": "updates",
+      "name": "Stop Windows updating while you play",
+      "tweaks": [
+        {
+          "description": "Stops the Windows Update service for the game session so it does not scan or download in the background; Windows can start it again by itself, and its previous state is restored when the session ends.",
+          "id": "pause_windows_update",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "name": "wuauserv",
+                "t": "ServiceRunning"
+              },
+              "value": "stop"
+            }
+          ],
+          "title": "Pause the Windows Update service while playing",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": false,
+      "hint": null,
+      "key": "update-sharing",
+      "name": "Stop update sharing while you play",
+      "tweaks": [
+        {
+          "description": "Stops Delivery Optimization for the game session so Windows does not send or fetch update content in the background; Windows can start it again by itself, and its previous state is restored when the session ends.",
+          "id": "pause_delivery_optimization",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "name": "DoSvc",
+                "t": "ServiceRunning"
+              },
+              "value": "stop"
+            }
+          ],
+          "title": "Pause Delivery Optimization while playing",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": false,
+      "hint": null,
+      "key": "full-power",
+      "name": "Use full power while you play",
+      "tweaks": [
+        {
+          "description": "Switches the active Windows power plan to High performance (the scheme is hidden on some Modern Standby PCs; the switch then fails and nothing changes).",
+          "id": "power_plan_high_performance",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "t": "ActivePowerScheme"
+              },
+              "value": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+            }
+          ],
+          "title": "Switch to the High performance power plan",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": false,
+      "hint": null,
+      "key": "full-power-parts",
+      "name": "Keep USB and PC parts at full power",
+      "tweaks": [
+        {
+          "description": "Stops Windows suspending idle USB ports, so a mouse or keyboard never has to wake up on first input; costs a little power, mostly on battery.",
+          "id": "usb_selective_suspend_off",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "ac": true,
+                "scheme": "00000000-0000-0000-0000-000000000000",
+                "setting": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226",
+                "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3",
+                "t": "PowerSetting"
+              },
+              "value": "0"
+            },
+            {
+              "key": {
+                "ac": false,
+                "scheme": "00000000-0000-0000-0000-000000000000",
+                "setting": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226",
+                "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3",
+                "t": "PowerSetting"
+              },
+              "value": "0"
+            }
+          ],
+          "title": "Never power down USB devices to save energy",
+          "when": "PerSession"
+        },
+        {
+          "description": "Stops Windows lowering the power state of PCI Express links (GPU, NVMe) while you play, avoiding wake-up delays; Microsoft marks the setting hidden and advises against changing it; uses slightly more power.",
+          "id": "pcie_link_state_off",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "ac": true,
+                "scheme": "00000000-0000-0000-0000-000000000000",
+                "setting": "ee12f906-d277-404b-b6da-e5fa1a576df5",
+                "subgroup": "501a4d13-42af-4429-9fd1-a8218c268e20",
+                "t": "PowerSetting"
+              },
+              "value": "0"
+            },
+            {
+              "key": {
+                "ac": false,
+                "scheme": "00000000-0000-0000-0000-000000000000",
+                "setting": "ee12f906-d277-404b-b6da-e5fa1a576df5",
+                "subgroup": "501a4d13-42af-4429-9fd1-a8218c268e20",
+                "t": "PowerSetting"
+              },
+              "value": "0"
+            }
+          ],
+          "title": "Keep PCI Express links at full power",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": false,
+      "hint": null,
+      "key": "background-apps",
+      "name": "Slow background apps while you play",
+      "tweaks": [
+        {
+          "description": "Gives the background apps on your list (OneDrive and similar) lower CPU, disk and memory priority while a game runs, then restores them; never touches games, anti-cheat or Windows system processes.",
+          "id": "demote_background_apps",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [],
+          "title": "Lower the priority of listed background apps while playing",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": false,
+      "hint": null,
+      "key": "nvidia-speed",
+      "name": "NVIDIA: speed in Fortnite and Valorant",
+      "tweaks": [
+        {
+          "description": "Sets the NVIDIA driver power management mode to prefer maximum performance for Fortnite in the p0und profile, so the GPU does not clock down mid-game; uses more power while playing.",
+          "id": "nvidia_fortnite_power_management_mode",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 274197361,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            }
+          ],
+          "title": "NVIDIA profile, Fortnite: prefer maximum performance",
+          "when": "PerSession"
+        },
+        {
+          "description": "Raises the NVIDIA shader cache size limit for Fortnite to the driver maximum so compiled shaders are less likely to be thrown away and rebuilt.",
+          "id": "nvidia_fortnite_shader_cache_size",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 11306135,
+                "t": "NvDrs"
+              },
+              "value": "4294967295"
+            }
+          ],
+          "title": "NVIDIA profile, Fortnite: largest shader cache",
+          "when": "PerSession"
+        },
+        {
+          "description": "Sets the NVIDIA driver power management mode to prefer maximum performance for Valorant in the p0und profile, so the GPU does not clock down mid-game; uses more power while playing.",
+          "id": "nvidia_valorant_power_management_mode",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 274197361,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            }
+          ],
+          "title": "NVIDIA profile, Valorant: prefer maximum performance",
+          "when": "PerSession"
+        },
+        {
+          "description": "Raises the NVIDIA shader cache size limit for Valorant to the driver maximum so compiled shaders are less likely to be thrown away and rebuilt.",
+          "id": "nvidia_valorant_shader_cache_size",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 11306135,
+                "t": "NvDrs"
+              },
+              "value": "4294967295"
+            }
+          ],
+          "title": "NVIDIA profile, Valorant: largest shader cache",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": null,
+      "key": "mouse",
+      "name": "Turn off mouse acceleration",
+      "tweaks": [
+        {
+          "description": "Turns off Windows pointer acceleration so desktop and menu mouse movement is 1:1; the games are reported to ignore it in play, so the gain for them is doubtful.",
+          "id": "mouse_accel_off",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hkcu",
+                "name": "MouseSpeed",
+                "path": "Control Panel\\Mouse",
+                "t": "Registry"
+              },
+              "value": "sz:0"
+            },
+            {
+              "key": {
+                "hive": "Hkcu",
+                "name": "MouseThreshold1",
+                "path": "Control Panel\\Mouse",
+                "t": "Registry"
+              },
+              "value": "sz:0"
+            },
+            {
+              "key": {
+                "hive": "Hkcu",
+                "name": "MouseThreshold2",
+                "path": "Control Panel\\Mouse",
+                "t": "Registry"
+              },
+              "value": "sz:0"
+            }
+          ],
+          "title": "Turn off Windows pointer acceleration",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": null,
+      "key": "file-search",
+      "name": "Pause file searching while you play",
+      "tweaks": [
+        {
+          "description": "Stops the Windows Search indexer for the game session; Windows can start it again by itself, and its previous state is restored when the session ends. Search results may be stale until then.",
+          "id": "pause_search_indexing",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "name": "WSearch",
+                "t": "ServiceRunning"
+              },
+              "value": "stop"
+            }
+          ],
+          "title": "Pause Windows Search indexing while playing",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": null,
+      "key": "cpu-time",
+      "name": "Give games more CPU time",
+      "tweaks": [
+        {
+          "description": "Asks for 0% of CPU reserved for background work instead of 20%, but Microsoft documents that values below 10 are clamped to 20, so this likely has no effect.",
+          "id": "system_responsiveness",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "SystemResponsiveness",
+                "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+                "t": "Registry"
+              },
+              "value": "dword:0"
+            }
+          ],
+          "title": "Set SystemResponsiveness to 0 (likely no effect)",
+          "when": "Standing"
+        },
+        {
+          "description": "Sets the CPU scheduler's foreground boost and time-slice flags to 0x26, which Windows 11 client largely uses already; usually no change.",
+          "id": "win32_priority_separation",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "Win32PrioritySeparation",
+                "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+                "t": "Registry"
+              },
+              "value": "dword:38"
+            }
+          ],
+          "title": "Short, variable CPU quanta with foreground boost (Win32PrioritySeparation 0x26)",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": "Fortnite and Valorant",
+      "key": "nvidia-extra",
+      "name": "NVIDIA: extra speed settings",
+      "tweaks": [
+        {
+          "description": "Turns the NVIDIA threaded optimization setting on for Fortnite; the driver names it for OpenGL, so a Direct3D game may not change.",
+          "id": "nvidia_fortnite_threaded_optimization",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 549528094,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            }
+          ],
+          "title": "NVIDIA profile, Fortnite: threaded optimization on",
+          "when": "PerSession"
+        },
+        {
+          "description": "Sets NVIDIA texture filtering quality to high performance for Fortnite, trading a little image quality for speed that is unlikely to show on a modern GPU.",
+          "id": "nvidia_fortnite_texture_filtering_quality",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 13510289,
+                "t": "NvDrs"
+              },
+              "value": "20"
+            }
+          ],
+          "title": "NVIDIA profile, Fortnite: texture filtering for performance",
+          "when": "PerSession"
+        },
+        {
+          "description": "Limits the NVIDIA driver to one pre-rendered frame for Fortnite; a game that uses NVIDIA Reflex manages its own queue, so this is expected to add nothing there.",
+          "id": "nvidia_fortnite_low_latency_mode",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-fortnite",
+                "setting": 8102046,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            }
+          ],
+          "title": "NVIDIA profile, Fortnite: low latency (one pre-rendered frame)",
+          "when": "PerSession"
+        },
+        {
+          "description": "Turns the NVIDIA threaded optimization setting on for Valorant; the driver names it for OpenGL, so a Direct3D game may not change.",
+          "id": "nvidia_valorant_threaded_optimization",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 549528094,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            }
+          ],
+          "title": "NVIDIA profile, Valorant: threaded optimization on",
+          "when": "PerSession"
+        },
+        {
+          "description": "Sets NVIDIA texture filtering quality to high performance for Valorant, trading a little image quality for speed that is unlikely to show on a modern GPU.",
+          "id": "nvidia_valorant_texture_filtering_quality",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 13510289,
+                "t": "NvDrs"
+              },
+              "value": "20"
+            }
+          ],
+          "title": "NVIDIA profile, Valorant: texture filtering for performance",
+          "when": "PerSession"
+        },
+        {
+          "description": "Limits the NVIDIA driver to one pre-rendered frame for Valorant; a game that uses NVIDIA Reflex manages its own queue, so this is expected to add nothing there.",
+          "id": "nvidia_valorant_low_latency_mode",
+          "needs_restart": false,
+          "requires": [
+            "NvidiaGpu"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 0,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            },
+            {
+              "key": {
+                "profile": "p0und-valorant",
+                "setting": 8102046,
+                "t": "NvDrs"
+              },
+              "value": "1"
+            }
+          ],
+          "title": "NVIDIA profile, Valorant: low latency (one pre-rendered frame)",
+          "when": "PerSession"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": null,
+      "key": "net-fast",
+      "name": "Send network data without waiting",
+      "tweaks": [
+        {
+          "description": "Makes the active network adapter acknowledge every incoming TCP segment immediately; gameplay is UDP, so it mostly affects launchers and downloads.",
+          "id": "tcp_ack_frequency",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "TcpAckFrequency",
+                "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\{00000000-0000-0000-0000-000000000000}",
+                "t": "Registry"
+              },
+              "value": "dword:1"
+            }
+          ],
+          "title": "Acknowledge every TCP packet at once (TcpAckFrequency 1)",
+          "when": "Standing"
+        },
+        {
+          "description": "Turns off Nagle's algorithm so small TCP sends leave at once; gameplay is UDP, which it does not affect, so only TCP traffic changes.",
+          "id": "tcp_no_delay",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "TCPNoDelay",
+                "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\{00000000-0000-0000-0000-000000000000}",
+                "t": "Registry"
+              },
+              "value": "dword:1"
+            }
+          ],
+          "title": "Send small TCP packets immediately (TCPNoDelay 1)",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": "Fortnite and Valorant",
+      "key": "net-priority",
+      "name": "Put game traffic first on the network",
+      "tweaks": [
+        {
+          "description": "Tags Fortnite's outgoing network packets with DSCP 46 (matched by the program file name FortniteClient-Win64-Shipping.exe) so a router that honours it can send them first. It does nothing if your router ignores the mark, and it is never applied automatically at game start.",
+          "id": "dscp_game_traffic_fortnite",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "id": "qos.dscp.fortnite",
+                "t": "Shell"
+              },
+              "value": "46"
+            }
+          ],
+          "title": "Mark Fortnite network traffic with DSCP 46",
+          "when": "Standing"
+        },
+        {
+          "description": "Tags Valorant's outgoing network packets with DSCP 46 (matched by the program file name VALORANT-Win64-Shipping.exe) so a router that honours it can send them first. It does nothing if your router ignores the mark, and it is never applied automatically at game start.",
+          "id": "dscp_game_traffic_valorant",
+          "needs_restart": false,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "id": "qos.dscp.valorant",
+                "t": "Shell"
+              },
+              "value": "46"
+            }
+          ],
+          "title": "Mark Valorant network traffic with DSCP 46",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": "Needs a restart",
+      "key": "gpu-schedule",
+      "name": "Faster graphics scheduling",
+      "tweaks": [
+        {
+          "description": "Lets the GPU manage its own video-memory scheduling (HAGS), which can lower CPU overhead; needs a restart.",
+          "id": "hags_on",
+          "needs_restart": true,
+          "requires": [
+            "WindowsBuildAtLeast(19041)"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "HwSchMode",
+                "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+                "t": "Registry"
+              },
+              "value": "dword:2"
+            }
+          ],
+          "title": "Hardware-accelerated GPU scheduling: on",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": "Needs a restart",
+      "key": "net-throttle",
+      "name": "Stop Windows slowing the network",
+      "tweaks": [
+        {
+          "description": "Removes a packet-rate cap that community lists say applies while multimedia tasks run; popular in tuning lists, with no known effect on Fortnite or Valorant traffic. Restart to be sure.",
+          "id": "network_throttling_off",
+          "needs_restart": true,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "NetworkThrottlingIndex",
+                "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+                "t": "Registry"
+              },
+              "value": "dword:4294967295"
+            }
+          ],
+          "title": "Turn off multimedia network throttling",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": "Needs a restart",
+      "key": "timing",
+      "name": "Sharper game timing",
+      "tweaks": [
+        {
+          "description": "Community-reported switch to make one program's request for a finer system timer apply to every program again, which might steady frame pacing; marked as needing a restart.",
+          "id": "timer_resolution_requests",
+          "needs_restart": true,
+          "requires": [],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "GlobalTimerResolutionRequests",
+                "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+                "t": "Registry"
+              },
+              "value": "dword:1"
+            }
+          ],
+          "title": "Honour timer-resolution requests system-wide",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": "Needs a restart",
+      "key": "overlays",
+      "name": "Draw the screen the older, simpler way",
+      "tweaks": [
+        {
+          "description": "Disables the Desktop Window Manager's multiplane overlay path, a community workaround for flicker and stutter on some NVIDIA setups; not a general speed-up, reported ineffective on newer Windows 11, and needs a restart.",
+          "id": "mpo_off",
+          "needs_restart": true,
+          "requires": [
+            "NvidiaDisplay"
+          ],
+          "risk": "Medium",
+          "sets": [
+            {
+              "key": {
+                "hive": "Hklm",
+                "name": "OverlayTestMode",
+                "path": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+                "t": "Registry"
+              },
+              "value": "dword:5"
+            }
+          ],
+          "title": "Turn off Multiplane Overlay (MPO)",
+          "when": "Standing"
+        }
+      ]
+    },
+    {
+      "expert": true,
+      "hint": "Drops the network briefly",
+      "key": "adapter",
+      "name": "Tune the network adapter",
+      "tweaks": [
+        {
+          "description": "Turns off the network adapter's interrupt moderation so packets are handed to the CPU as they arrive (slightly more CPU use). It briefly drops the network link when it is switched, so it is never applied automatically at game start.",
+          "id": "nic_interrupt_moderation_off",
+          "needs_restart": false,
+          "requires": [
+            "RealtekNic"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "id": "nic.interrupt_moderation",
+                "t": "Shell"
+              },
+              "value": "0"
+            }
+          ],
+          "title": "Network adapter: interrupt moderation off",
+          "when": "Standing"
+        },
+        {
+          "description": "Turns off Energy-Efficient Ethernet on the network adapter so the link does not sleep between packets. It briefly drops the network link when it is switched, so it is never applied automatically at game start.",
+          "id": "nic_eee_off",
+          "needs_restart": false,
+          "requires": [
+            "RealtekNic"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "id": "nic.eee",
+                "t": "Shell"
+              },
+              "value": "0"
+            }
+          ],
+          "title": "Network adapter: Energy-Efficient Ethernet off",
+          "when": "Standing"
+        },
+        {
+          "description": "Turns off Ethernet flow control (pause frames) on the network adapter. It briefly drops the network link when it is switched, so it is never applied automatically at game start.",
+          "id": "nic_flow_control_off",
+          "needs_restart": false,
+          "requires": [
+            "RealtekNic"
+          ],
+          "risk": "Low",
+          "sets": [
+            {
+              "key": {
+                "id": "nic.flow_control",
+                "t": "Shell"
+              },
+              "value": "0"
+            }
+          ],
+          "title": "Network adapter: flow control off",
+          "when": "Standing"
+        }
+      ]
+    }
+  ],
+  "plan": "00000000-0000-0000-0000-000000000000"
+}

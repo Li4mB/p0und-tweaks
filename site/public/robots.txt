@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Disallow: /files/
+
+Sitemap: https://p0undtweaks.dev/sitemap.xml

@@ -1,0 +1,56 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // p0undtweaks.dev: static pages plus a small API for the review board.
+  "name": "p0undtweaks-site",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Only the real domain serves the site: no workers.dev address, no
+  // preview addresses.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "p0undtweaks.dev", "custom_domain": true },
+    { "pattern": "www.p0undtweaks.dev", "custom_domain": true }
+  ],
+
+  // The pages are plain files. Only /api/* runs the Worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "p0undtweaks-reviews",
+      "database_id": "8de2d503-b163-4fe9-83e6-1148aee40d6f",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // At most 5 review or admin requests a minute from one address.
+  "ratelimits": [
+    { "name": "REVIEW_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  "vars": {
+    // The sites the spam check must have been made on. Never localhost here.
+    "TURNSTILE_HOSTNAMES": "p0undtweaks.dev,www.p0undtweaks.dev",
+    // Public by design (it is in the page). The secret half is a Worker
+    // secret: TURNSTILE_SECRET. So is ADMIN_KEY.
+    "TURNSTILE_SITEKEY": "0x4AAAAAAGqmnJOgHVCP0CIq"
+  },
+
+  // Errors the Worker prints are kept; plain request logs (which would
+  // record every visitor's request) are not.
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "invocation_logs": false }
+  }
+}

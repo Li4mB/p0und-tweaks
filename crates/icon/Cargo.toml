@@ -1,0 +1,8 @@
+[package]
+name = "p0und-icon"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# No dependencies on purpose: this crate is used by build scripts too.
+[dependencies]

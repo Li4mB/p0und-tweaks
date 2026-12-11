@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/win", "crates/agent", "crates/cli", "crates/ui", "crates/icon"]
+
+[workspace.package]
+version = "1.0.2"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Li4mB/p0und-tweaks"
+homepage = "https://p0undtweaks.dev"
+publish = false

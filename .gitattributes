@@ -1,0 +1,8 @@
+# Fixtures hold exact line endings and a BOM; never normalise them.
+crates/core/tests/fixtures/*.ini -text
+
+# Bundled fonts are binary; never convert line endings.
+*.ttf binary
+*.otf binary
+*.ico binary
+*.png binary

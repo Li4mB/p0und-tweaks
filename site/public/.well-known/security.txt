@@ -1,0 +1,5 @@
+Contact: https://github.com/Li4mB/p0und-tweaks/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://p0undtweaks.dev/.well-known/security.txt
+Policy: https://github.com/Li4mB/p0und-tweaks/blob/main/SECURITY.md

@@ -1,0 +1,18 @@
+{
+  "name": "p0undtweaks-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-release": "node scripts/prepare.mjs",
+    "changes": "node scripts/changes.mjs --refresh",
+    "test": "node --test test/",
+    "types": "wrangler types",
+    "check": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "node scripts/prepare.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  }
+}

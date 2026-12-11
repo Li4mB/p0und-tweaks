@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>p0undUI reviews: approve</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050705">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img class="pixels" src="/img/wordmark.png" width="110" height="16" alt="p0undUI"></a>
+      <nav class="nav" aria-label="Site">
+        <a href="/reviews">THE BOARD</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="locked">
+      <div class="wrap">
+        <h1>REVIEWS TO READ</h1>
+        <p class="lead dim">This page is for the owner of the site. It needs the admin key.</p>
+        <form id="key-form" class="two">
+          <div>
+            <p class="message bad" id="key-message" role="status" hidden></p>
+            <div class="field">
+              <label for="key">ADMIN KEY</label>
+              <input type="password" id="key" autocomplete="off" required>
+              <p class="hint">It is kept in this browser until you press FORGET KEY.</p>
+            </div>
+            <button class="button" type="submit">OPEN</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="open" hidden>
+      <div class="wrap">
+        <h1 id="heading">WAITING</h1>
+        <p>
+          <button class="button small quiet" id="show-pending" type="button">WAITING</button>
+          <button class="button small quiet" id="show-approved" type="button">SHOWN</button>
+          <button class="button small quiet" id="forget" type="button">FORGET KEY</button>
+        </p>
+        <p class="message bad" id="list-message" role="status" hidden></p>
+        <div id="list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/stars.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

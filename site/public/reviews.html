@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviews of p0undUI</title>
+  <meta name="description" content="What people who use p0undUI say about it, and a form to add your own review.">
+  <meta name="theme-color" content="#050705">
+  <link rel="canonical" href="https://p0undtweaks.dev/reviews">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img class="pixels" src="/img/wordmark.png" width="110" height="16" alt="p0undUI"></a>
+      <nav class="nav" aria-label="Site">
+        <a href="/#download">DOWNLOAD</a>
+        <a href="/#how">HOW IT WORKS</a>
+        <a href="/changes">WHAT IT CHANGES</a>
+        <a href="/reviews" aria-current="page">REVIEWS</a>
+        <a href="https://github.com/Li4mB/p0und-tweaks">SOURCE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="wrap">
+        <h1>REVIEWS</h1>
+        <p class="lead dim">Written by people who use p0undUI. Each one is read before it is shown.</p>
+        <div id="board" aria-live="polite">
+          <p class="dim">Loading the reviews...</p>
+        </div>
+        <div class="pager" id="pager" hidden>
+          <button class="button small quiet" id="newer" type="button">NEWER</button>
+          <span class="dim" id="page-of"></span>
+          <button class="button small quiet" id="older" type="button">OLDER</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="write">
+      <div class="wrap">
+        <h2>WRITE A REVIEW</h2>
+        <div class="two">
+          <form id="review-form" novalidate>
+            <p class="message" id="form-message" role="status" hidden></p>
+            <div class="field">
+              <label for="name">YOUR NAME</label>
+              <input type="text" id="name" name="name" maxlength="24" autocomplete="nickname" required>
+              <p class="hint">A first name or a nickname is fine. It is shown with your review.</p>
+            </div>
+            <fieldset class="field">
+              <legend>HOW MANY OUT OF 5?</legend>
+              <div class="rating">
+                <input type="radio" name="rating" id="r1" value="1"><label for="r1">1</label>
+                <input type="radio" name="rating" id="r2" value="2"><label for="r2">2</label>
+                <input type="radio" name="rating" id="r3" value="3"><label for="r3">3</label>
+                <input type="radio" name="rating" id="r4" value="4"><label for="r4">4</label>
+                <input type="radio" name="rating" id="r5" value="5"><label for="r5">5</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="body">YOUR REVIEW</label>
+              <textarea id="body" name="body" maxlength="600" required></textarea>
+              <p class="hint"><span id="count">0</span> of 600 letters. No links.</p>
+            </div>
+            <div class="field">
+              <div id="check"></div>
+            </div>
+            <button class="button" id="send" type="submit" disabled>SEND REVIEW</button>
+          </form>
+          <div>
+            <div class="card">
+              <h3>BEFORE YOU WRITE</h3>
+              <ul class="plain">
+                <li>Say what you used it for and how it went, good or bad.</li>
+                <li>Your review waits until it has been read. Spam, links and insults are not shown.</li>
+                <li>Only your name, your score and your words are kept. No address, no account.</li>
+                <li>Reviews are not written by us and are never edited. Each one is shown as it was sent, or not at all.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>p0undUI is an independent project. It is not affiliated with, approved by or connected to Epic Games, Riot Games, NVIDIA or Microsoft.</p>
+      <p>The check under the form is Cloudflare Turnstile. It tells people from bots, usually without asking you to do anything.</p>
+    </div>
+  </footer>
+  <script src="/js/stars.js" defer></script>
+  <script src="/js/reviews.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</body>
+</html>

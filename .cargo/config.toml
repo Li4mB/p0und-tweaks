@@ -1,0 +1,4 @@
+# The C runtime is built into the programs, so they start on a Windows 11 PC
+# that has never had the Visual C++ runtime installed (no VCRUNTIME140.dll).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

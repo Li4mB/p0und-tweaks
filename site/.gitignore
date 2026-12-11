@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+.admin-key
+public/files/*.exe
+worker-configuration.d.ts

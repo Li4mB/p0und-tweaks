@@ -1,0 +1,39 @@
+[package]
+name = "p0und-ui"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "p0und_ui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "p0und-ui"
+path = "src/main.rs"
+
+[features]
+# Honour P0UND_DATA_DIR in a release build too (debug builds always do).
+dev-data-dir = ["p0und-win/dev-data-dir"]
+# Demo mode: the real window with a made-up agent, a widget gallery and
+# self-screenshots. Never part of the installed app. See `src/demo.rs`.
+demo = ["dep:png"]
+
+[dependencies]
+p0und-core = { version = "1.0.2", path = "../core" }
+p0und-win = { version = "1.0.2", path = "../win" }
+p0und-cli = { version = "1.0.2", path = "../cli" }
+p0und-icon = { version = "1.0.2", path = "../icon" }
+serde_json = "1.0.154"
+# Native window on Windows via the glow (OpenGL) backend; no wgpu, accesskit,
+# persistence or web features. 0.35 is the newest eframe that builds on
+# rust 1.93 (0.36 and later need 1.95).
+eframe = { version = "=0.35.0", default-features = false, features = ["default_fonts", "glow"] }
+# Only with the `demo` feature, to save screenshots. Already in the lock file
+# through eframe, so it adds nothing to the dependency tree.
+png = { version = "0.18.1", optional = true }
+
+[build-dependencies]
+# The icon, manifest and version details embedded in the program.
+p0und-icon = { version = "1.0.2", path = "../icon" }
+winresource = "0.1.34"
